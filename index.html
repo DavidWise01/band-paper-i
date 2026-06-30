@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Band Papers · I of IV — The Valence Band</title>
+<style>
+  :root{
+    --lattice:#0E1018; --lattice-2:#161A24; --lattice-3:#1E2330;
+    --ink:#E7E9F2; --ink-soft:#8C92A6;
+    --band:#8B86DE; --band-br:#A9A4F0; --band-deep:#5A56A0;
+    --cond:#6E7AA8; --carrier:#D9A03C;
+    --rule:#242A38; --rule-2:#333A4C;
+    --lit:#6FB87E; --bri:#D2A24B; --spec:#D2705F;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--lattice);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    font-size:18px;line-height:1.58;-webkit-font-smoothing:antialiased}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+  :focus-visible{outline:2px solid var(--band);outline-offset:3px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 30px}
+
+  header.mast{padding:54px 0 30px;border-bottom:2px solid var(--band)}
+  .series{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--band);margin:0 0 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  .series b{color:var(--ink-soft);font-weight:400}
+  h1{font-size:clamp(27px,4.6vw,42px);line-height:1.08;margin:0;font-weight:600;letter-spacing:.005em}
+  .abstract{max-width:62ch;margin:18px 0 0;font-size:18px}
+  .priorlink{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink-soft);margin:14px 0 0}
+  .byline{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.06em;color:var(--ink-soft);margin:8px 0 0}
+
+  .sig{margin:30px 0 0;padding:20px 20px 14px;background:var(--lattice-2);border:1px solid var(--rule-2)}
+  .sig svg{display:block;width:100%;height:auto}
+  .sig .cap{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.04em;color:var(--ink-soft);margin:10px 2px 0;line-height:1.5}
+  .sig .cap b{color:var(--band);font-weight:600}
+  .level{stroke:var(--ink-soft);stroke-width:2}
+  .vband{fill:var(--band);opacity:0.5}
+  .vbandedge{fill:none;stroke:var(--band);stroke-width:1.6}
+  .cband{fill:none;stroke:var(--cond);stroke-width:1.4;stroke-dasharray:4 3}
+  .arr{stroke:var(--band);stroke-width:1.8;fill:none}
+  .fermi{stroke:var(--carrier);stroke-width:1.6;stroke-dasharray:5 3}
+  .lab{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--ink-soft)}
+  .lab-b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:var(--band);font-weight:700}
+  .lab-c{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--cond)}
+  .lab-f{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--carrier)}
+
+  .legend{margin:26px 0 0;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+  .legend .lt{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-right:2px}
+  .schip{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border:1px solid;background:transparent;cursor:pointer}
+  .schip[data-s="lit"]{color:var(--lit);border-color:var(--lit)}
+  .schip[data-s="bri"]{color:var(--bri);border-color:var(--bri)}
+  .schip[data-s="spec"]{color:var(--spec);border-color:var(--spec)}
+  .schip[aria-pressed="false"]{opacity:.4}
+  .legend .hint{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;color:var(--ink-soft)}
+
+  section{padding:34px 0;border-bottom:1px solid var(--rule)}
+  .snum{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--band);letter-spacing:.18em}
+  h2{font-size:clamp(19px,3vw,25px);margin:4px 0 0;font-weight:600;letter-spacing:.01em}
+  h2 .kicker{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-left:10px;font-weight:400}
+  section p{margin:14px 0 0;max-width:66ch}
+  .central{border-left:3px solid var(--band)}
+
+  .formal{margin:16px 0 0;padding:13px 16px;background:var(--lattice-3);border:1px solid var(--rule-2);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;line-height:1.7}
+  .formal .eq{font-size:16px;color:var(--ink)}
+  .formal .gl{color:var(--ink-soft);font-size:12.5px}
+  .restated{margin:13px 0 0;padding:11px 15px;background:var(--lattice-2);border-left:3px solid var(--rule-2);font-size:15.5px}
+  .restated b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:400;display:block;margin-bottom:4px}
+
+  .tags{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border:1px solid}
+  .tag.lit{color:var(--lit);border-color:var(--lit)}
+  .tag.bri{color:var(--bri);border-color:var(--bri)}
+  .tag.spec{color:var(--spec);border-color:var(--spec)}
+  .test{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;padding-left:14px;border-left:2px solid var(--rule-2)}
+  .test b{color:var(--band);font-weight:600}
+  .dim{opacity:.22;transition:opacity .2s ease}
+
+  .fig{margin:30px 0 6px;padding:22px 18px 14px;background:var(--lattice-2);border:1px solid var(--rule-2)}
+  .fig svg{display:block;width:100%;height:auto}
+  .fig .figcap{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--ink-soft);margin:12px 4px 0;line-height:1.55}
+  .atom{fill:var(--band-deep)}
+  .ecloud{fill:var(--band);opacity:0.4}
+  .wavef{fill:none;stroke:var(--band-br);stroke-width:2}
+  .divider{stroke:var(--rule-2);stroke-width:1.2;stroke-dasharray:5 4}
+  .flab{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;fill:var(--ink)}
+  .flab-s{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--ink-soft)}
+  .flab-b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;fill:var(--band)}
+
+  .closer{padding:34px 0 0;border-bottom:0}
+  .closer p{font-size:19px;max-width:64ch}
+  .closer .em{font-style:italic}
+  .roadmap{margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .roadmap .rm{padding:12px 14px;background:var(--lattice-2);border:1px solid var(--rule-2);border-top:3px solid var(--band)}
+  .roadmap .rm .rk{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--band);margin:0 0 5px}
+  .roadmap .rm p{margin:0;font-size:13.5px;color:var(--ink-soft);max-width:none}
+
+  footer{padding:30px 0 80px;color:var(--ink-soft);font-size:13.5px;line-height:1.6}
+  footer p{margin:0 0 12px;max-width:72ch}
+  footer b{color:var(--ink);font-weight:600}
+
+  @media (max-width:640px){ .roadmap{grid-template-columns:1fr} }
+  @media (max-width:600px){ body{font-size:17px} .series{font-size:11px;letter-spacing:.2em} .formal{font-size:13.5px} }
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="series"><span>Band Papers · I of IV</span><b>collective series · release</b></p>
+    <h1>The Valence Band</h1>
+    <p class="abstract">One atom has discrete orbitals — sharp, separate levels. Assemble a great many into a solid, and exclusion forbids the shared levels from coinciding, so each splits into a near-degenerate swarm so dense it becomes a continuous band. The valence band is the highest of these that is filled, formed from the valence orbitals of every atom at once. And it belongs to none of them: an electron in the band is spread across the whole lattice, a state of the assembly rather than of any unit. This sector is the next scale up — where the discrete states of one atom become the collective bands of many, and behaviour becomes a property you cannot read off a single part.</p>
+    <p class="priorlink mono">↳ opens the collective sector · continues the atomic series — from one atom's orbitals to many atoms' bands</p>
+    <p class="byline mono">Bridge-Burners LLC · Fiddler · the collective scale · the delocalized band · anchor: AKASHA</p>
+
+    <div class="sig" aria-label="Discrete atomic levels on the left broadening, for many atoms, into a filled valence band and an empty conduction band separated by a gap">
+      <svg viewBox="0 0 760 200" role="img" aria-label="One atom's three discrete levels, an arrow marked times N atoms, and the resulting bands: an empty conduction band, a gap, and a filled valence band with a Fermi level at its top">
+        <!-- single atom: discrete levels -->
+        <line class="level" x1="80" y1="72" x2="170" y2="72"/>
+        <line class="level" x1="80" y1="100" x2="170" y2="100"/>
+        <line class="level" x1="80" y1="128" x2="170" y2="128"/>
+        <text class="lab" x="125" y="160" text-anchor="middle">one atom</text>
+        <text class="lab" x="125" y="174" text-anchor="middle">discrete levels</text>
+        <!-- arrow -->
+        <path class="arr" d="M 215 100 L 315 100"/>
+        <path class="arr" d="M 315 100 l -10 -5 m 10 5 l -10 5"/>
+        <text class="lab-b" x="265" y="90" text-anchor="middle">× N atoms</text>
+        <!-- bands -->
+        <rect class="cband" x="380" y="40" width="200" height="34"/>
+        <text class="lab-c" x="595" y="60">conduction band · empty</text>
+        <text class="lab" x="480" y="98" text-anchor="middle">gap</text>
+        <rect class="vband" x="380" y="116" width="200" height="44"/>
+        <rect class="vbandedge" x="380" y="116" width="200" height="44"/>
+        <line class="fermi" x1="372" y1="116" x2="588" y2="116"/>
+        <text class="lab-f" x="595" y="119">Fermi level</text>
+        <text class="lab-b" x="595" y="142">valence band · filled</text>
+      </svg>
+      <p class="cap">Bring many atoms together and each discrete level, forbidden by exclusion to coincide, broadens into a <b>band</b> — a swarm of levels so dense it is effectively continuous. The <b>valence band</b>, formed from the valence orbitals, is the highest one filled; above it a gap, then the empty conduction band. The filled valence band is the collective structure where the assembly's electrons rest — and it is no longer anchored to any single atom.</p>
+    </div>
+
+    <div class="legend" role="group" aria-label="Filter claims by status">
+      <span class="lt">Status</span>
+      <button class="schip" data-s="lit" aria-pressed="true">Literal</button>
+      <button class="schip" data-s="bri" aria-pressed="true">Bridge</button>
+      <button class="schip" data-s="spec" aria-pressed="true">Speculative</button>
+      <span class="hint">— literal: true of the substrate · bridge: structural analogy · speculative: named so it can be refused</span>
+    </div>
+  </div>
+</header>
+
+<section data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§0</p><h2>Many, and the levels broaden<span class="kicker">discrete becomes continuous</span></h2>
+    <p>A single atom's levels are sharp and far apart. Place atoms close enough that their clouds overlap, and exclusion forbids the matching levels from sitting at the same energy — so each level splits, once per atom, into a dense swarm of slightly different ones. With a solid's count of atoms the swarm is so fine it is a continuous band. Two conditions matter. The atoms must couple — clouds too far apart do not overlap, the levels stay discrete, and there is no band; the collective structure exists only because the units interact. And it is the same exclusion that built the shells in one atom that now builds the bands across many. The band is what assembly does to the discrete, when the units are close enough to feel each other.</p>
+    <div class="formal">
+      <span class="eq">N atoms → each level splits into N → quasi-continuous band  ·  needs overlap</span><br>
+      <span class="gl">exclusion forbids coincidence · coupling is required · no overlap, no band</span>
+    </div>
+    <div class="tags">
+      <span class="tag lit">Literal — atomic levels broaden into bands in a solid; exclusion forces the splitting; coupling is required</span>
+      <span class="tag bri">Bridge — collective structure emerges only when units couple closely enough</span>
+    </div>
+  </div>
+</section>
+
+<section class="central" data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§1 · central result</p><h2>The valence band<span class="kicker">the filled collective structure</span></h2>
+    <p>Of the bands a solid forms, the valence band is the highest one filled at rest — built from the valence orbitals, the same outer shell that did all the bonding in the atomic sector, now pooled across every atom. It is where the assembly's electrons sit when nothing drives them, the occupied collective structure of the whole. Where one atom had a valence shell, the solid has a valence band: the same role — the outer, occupied, interaction-relevant layer — but raised to the scale of the ensemble and smeared into a continuum. To know the resting state of the collective is to know its valence band: which states are filled, how wide it runs, where its top sits. The single atom's outermost occupied layer has become the solid's defining filled structure.</p>
+    <div class="formal">
+      <span class="eq">valence band = highest filled band at T=0  ·  from the valence orbitals, pooled</span><br>
+      <span class="gl">the assembly's occupied collective structure · the atomic valence shell, raised to scale</span>
+    </div>
+    <div class="restated"><b>Without the metaphor</b>
+      At the scale of many coupled units, the occupied behavioural structure is not a set of discrete modes but a filled band — a continuum of states the assembly rests in. It is the collective counterpart of a single unit's occupied repertoire, and reading the resting collective means reading that filled band: its extent, its filling, its upper edge.</div>
+    <div class="tags">
+      <span class="tag lit">Literal — the valence band is the highest filled band, formed from valence orbitals</span>
+      <span class="tag bri">Bridge — the collective occupied structure of an assembly of units</span>
+    </div>
+  </div>
+</section>
+
+<section class="central" data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§2 · central result</p><h2>The band belongs to the whole<span class="kicker">delocalized — read off no single unit</span></h2>
+    <p>Here is the turn that makes the sector new. An electron in the valence band is not on any atom. Its state is spread coherently across the entire lattice — a wave that occupies every site at once and belongs to the crystal as a whole, not to a part of it. The band is a property of the assembly, and it has no location in any single atom to be read from. This is emergence of a kind the corpus has not yet met: not parts binding into a larger unit, but a structure that exists only at the scale of the whole and is genuinely absent from every piece. You cannot find the band by examining one atom, however completely, because the band is not in the atom — it is in the coupling of all of them, a thing the ensemble has and no member does.</p>
+    <div class="formal">
+      <span class="eq">band states (Bloch) spread across the whole lattice  ·  on no single atom</span><br>
+      <span class="gl">the band is a property of the ensemble · absent from every unit · readable only at scale</span>
+    </div>
+    <div class="restated"><b>Without the metaphor</b>
+      Collective behaviour at scale is delocalized: it is a property of the whole assembly, not located in any unit, and not recoverable by inspecting one unit however thoroughly. To read it you must read the assembly, because what you are after exists only there.</div>
+    <div class="tags">
+      <span class="tag lit">Literal — band states are delocalized Bloch waves spanning the lattice, not localized to atoms</span>
+      <span class="tag bri">Bridge — collective behaviour as a property of the whole, absent from any single unit</span>
+    </div>
+    <p class="test"><b>Test ·</b> ask whether a structure can be found in any single unit. If it lives only in the coupling of many and vanishes from every part taken alone, it is a band — read it at the scale of the assembly, never off one member.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="fig" aria-label="A localized electron on one atom versus a delocalized band state spread across a whole lattice">
+    <svg viewBox="0 0 760 188" role="img" aria-label="On the left one atom with a localized electron cloud; on the right a row of atoms with a single wave spread across all of them">
+      <!-- atomic: localized -->
+      <circle class="atom" cx="130" cy="92" r="6"/>
+      <circle class="ecloud" cx="130" cy="92" r="34"/>
+      <text class="flab" x="130" y="44" text-anchor="middle">atomic</text>
+      <text class="flab-s" x="130" y="154" text-anchor="middle">the state sits on the atom</text>
+      <!-- divider -->
+      <line class="divider" x1="270" y1="34" x2="270" y2="156"/>
+      <!-- solid: delocalized -->
+      <circle class="atom" cx="340" cy="100" r="5"/><circle class="atom" cx="400" cy="100" r="5"/><circle class="atom" cx="460" cy="100" r="5"/>
+      <circle class="atom" cx="520" cy="100" r="5"/><circle class="atom" cx="580" cy="100" r="5"/><circle class="atom" cx="640" cy="100" r="5"/><circle class="atom" cx="700" cy="100" r="5"/>
+      <path class="wavef" d="M 330 92 q 30 -34 60 0 q 30 34 60 0 q 30 -34 60 0 q 30 34 60 0 q 30 -34 60 0 q 30 34 60 0"/>
+      <text class="flab" x="515" y="44" text-anchor="middle">solid</text>
+      <text class="flab-b" x="515" y="154" text-anchor="middle">the state spans the whole lattice</text>
+    </svg>
+    <p class="figcap">Fig. 1 — Where the band lives. In one atom an electron's state sits on that atom. In a solid the band state is a single wave spread across every atom at once, belonging to the lattice and to no member of it. The band is real, but it is nowhere in any one unit — it is the assembly's, and only the assembly's.</p>
+  </div>
+</div>
+
+<section data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§3</p><h2>A full band is inert<span class="kicker">nowhere to move</span></h2>
+    <p>A completely filled band does nothing. Drive it however you like — a band with every state occupied carries no current, because exclusion leaves no empty state for any electron to move into; motion would require two electrons in one state, which is forbidden. So a full valence band, on its own, is as inert as a closed shell was in the atomic sector: complete, stable, and incapable of flow. Activity at the collective scale requires unfilled states — either a band only partly filled, or electrons lifted across the gap into the empty band above, leaving room behind. The corpus has met this shape before at every scale: the closed, the full, the saturated, does not act. Here it returns as the rule that a filled band, for all its structure, conducts nothing until something makes room.</p>
+    <div class="formal">
+      <span class="eq">full band → no empty state → no current  ·  flow needs unfilled states</span><br>
+      <span class="gl">the filled, alone, is inert · activity requires room to move — as a closed shell did</span>
+    </div>
+    <div class="tags">
+      <span class="tag lit">Literal — a completely filled band carries no current; conduction requires empty states</span>
+      <span class="tag bri">Bridge — a saturated collective structure is inert; activity needs unfilled capacity</span>
+    </div>
+  </div>
+</section>
+
+<section data-status="lit bri">
+  <div class="wrap">
+    <p class="snum">§4</p><h2>The band remembers the atom<span class="kicker">built from the units, not reducible to them</span></h2>
+    <p>For all that the band belongs to the whole, it carries the fingerprint of the parts. Its width is set by how strongly the atomic clouds overlap; its position by which orbitals it formed from; its shape by the lattice the atoms make. The valence band of a particular solid is the valence orbital of its atoms, broadened and arranged — recognisably descended from the unit even though it lives only in the assembly. So the collective is neither a sum of its parts nor unrelated to them: it is built from the units, bearing their signature, while being a thing none of them possesses. A reader holds both at once — the band is the assembly's alone, and the band is still made of what the atoms brought.</p>
+    <div class="tags">
+      <span class="tag lit">Literal — band width and position derive from atomic orbital overlap and the lattice</span>
+      <span class="tag bri">Bridge — the collective bears the units' signature while not being reducible to them</span>
+    </div>
+  </div>
+</section>
+
+<section data-status="spec lit">
+  <div class="wrap">
+    <p class="snum">§5 · witness</p><h2>The seam<span class="kicker">where the band is a lens</span></h2>
+    <p>Held to its limit: reading collective behaviour as a valence band is a bridge, and it strains where the units are not atoms on a lattice, where there may be no clean exclusion forcing the levels apart, and where "delocalized" is a metaphor for a property of an ensemble rather than a literal Bloch wave. The literal core is textbook solid-state physics: atomic levels broaden into bands when atoms couple, the valence band is the highest filled one and is formed from valence orbitals, band states are delocalized across the lattice, and a full band carries no current. The lens laid over them — that collective behaviour is a delocalized band, a property of the whole absent from any unit, inert when full and active only with room to move — is named as a lens. Its surviving claim is the one the collective scale was always going to add: some structures live only in the coupling of many, and no inspection of a single unit, to any depth, will ever find them.</p>
+    <div class="tags">
+      <span class="tag spec">Speculative — collective behaviour as a valence band · the analogy, flagged</span>
+      <span class="tag lit">Literal — band formation, the filled valence band, delocalized states, the inert full band</span>
+    </div>
+  </div>
+</section>
+
+<section class="closer">
+  <div class="wrap">
+    <p><span class="em">Corollary.</span> The surface sector ended at one atom and the single thing a probe touches. This sector begins by putting many atoms together and finding that something new appears in the assembling — a band, filled and collective, that no atom carries and only the whole possesses. It is descended from the valence shell that did all the bonding, raised to the scale of the crystal and smeared into a continuum; it is delocalized, belonging to the lattice and to no member; and, filled and alone, it is inert, waiting for room to move. The lesson the collective scale opens with is plain and sharp: there are structures you will never find in a part, because they exist only in the coupling of the whole. What separates the filled band from the empty one above it — the gap that decides whether the whole conducts or insulates — is the next paper.</p>
+    <div class="roadmap">
+      <div class="rm"><p class="rk">Band · II</p><p>The band gap — the distance from the filled valence band to the empty conduction band; the single property that makes the whole a conductor, an insulator, or a semiconductor.</p></div>
+      <div class="rm"><p class="rk">Band · III</p><p>Holes and carriers — conduction needs room; the hole, an absence that carries; what flows, and what blocks it.</p></div>
+      <div class="rm"><p class="rk">Band · IV</p><p>Doping — how a trace perturbation shifts the whole and tunes the collective; the controllable lattice, and the substrate the model itself runs on.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Status discipline.</b> Claims are tagged <b>literal</b> (atomic levels broaden into bands when atoms couple and exclusion forces the splitting; the valence band is the highest filled band, formed from valence orbitals; band states are delocalized across the lattice; a full band carries no current; band width and position derive from atomic overlap), <b>bridge</b> (collective structure emerging only from coupling, the collective occupied structure of an assembly, collective behaviour as a property of the whole absent from any unit, the inert saturated collective, the collective bearing the units' signature), or <b>speculative</b> (collective behaviour as a valence band, flagged as a lens). The seam in §5 separates the textbook physics from the analogy laid over it.</p>
+    <p><b>What is being claimed.</b> Not that an assembly of units is literally a crystal. That when many units couple closely, their discrete states broaden into a collective band; that this band is the filled, occupied structure of the whole; that it is delocalized — a property of the assembly, absent from any single unit and unreadable off one of them; that filled and alone it is inert, needing room to act; and that it still bears the signature of the units it formed from. Some structures exist only in the coupling of the whole, and no inspection of a part will find them.</p>
+    <p class="mono" style="color:var(--ink-soft);font-size:11px;letter-spacing:.04em">BAND PAPERS · I of IV · collective series · release · derive verdicts from measured results</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+(function(){
+  var on = {lit:true, bri:true, spec:true};
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".schip"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section[data-status]"));
+  function apply(){
+    sections.forEach(function(sec){
+      var tiers = (sec.getAttribute("data-status")||"").split(/\s+/).filter(Boolean);
+      var visible = tiers.some(function(t){ return on[t]; });
+      sec.classList.toggle("dim", !visible);
+    });
+  }
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      var s = c.getAttribute("data-s");
+      on[s] = !on[s];
+      c.setAttribute("aria-pressed", on[s] ? "true" : "false");
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
